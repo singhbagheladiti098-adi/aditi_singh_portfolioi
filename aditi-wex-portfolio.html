@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi Singh — Financial Operations Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f9c6d3;
+    --pink-dark: #e88fa5;
+    --pink-deep: #c45e7c;
+    --teal: #a8e6d8;
+    --teal-mid: #5ec4ad;
+    --teal-dark: #2e9b84;
+    --seafoam: #c2eee3;
+    --lavender: #d4c6f0;
+    --peach: #fddccc;
+    --mint: #b8f0df;
+    --sky: #c5e8f7;
+    --cream: #fef8f3;
+    --text-dark: #2d2535;
+    --text-mid: #6b5a6e;
+    --text-light: #9e8da0;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+  .bg-blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.35; pointer-events: none; z-index: 0; }
+  .blob1 { width: 600px; height: 600px; background: var(--pink); top: -150px; left: -150px; animation: drift1 18s ease-in-out infinite; }
+  .blob2 { width: 500px; height: 500px; background: var(--teal); top: 40%; right: -100px; animation: drift2 22s ease-in-out infinite; }
+  .blob3 { width: 400px; height: 400px; background: var(--lavender); bottom: 10%; left: 20%; animation: drift3 15s ease-in-out infinite; }
+  .blob4 { width: 350px; height: 350px; background: var(--peach); top: 60%; left: -80px; animation: drift1 20s ease-in-out infinite reverse; }
+  @keyframes drift1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,30px) scale(1.05)} }
+  @keyframes drift2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-30px,40px) scale(1.08)} }
+  @keyframes drift3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(20px,-30px) scale(1.03)} }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(254,248,243,0.75); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(232,143,165,0.2);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--pink-deep); letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--teal-dark); }
+
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 6rem 5rem; gap: 4rem; }
+  .hero-text { flex: 1; }
+  .hero-tag { display: inline-block; background: var(--teal); color: var(--teal-dark); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1.5rem; }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 7vw, 6rem); font-weight: 300; line-height: 1.05; color: var(--text-dark); margin-bottom: 0.3rem; }
+  .hero-name em { font-style: italic; color: var(--pink-deep); }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 300; font-style: italic; color: var(--teal-dark); margin-bottom: 1.8rem; }
+  .hero-desc { font-size: 1rem; line-height: 1.8; color: var(--text-mid); max-width: 520px; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: linear-gradient(135deg, var(--pink-dark), var(--pink-deep)); color: white; border: none; padding: 0.8rem 2rem; border-radius: 50px; font-size: 0.9rem; font-weight: 500; cursor: pointer; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(196,94,124,0.3); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(196,94,124,0.4); }
+  .btn-secondary { background: transparent; color: var(--teal-dark); border: 1.5px solid var(--teal-mid); padding: 0.8rem 2rem; border-radius: 50px; font-size: 0.9rem; font-weight: 500; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+  .btn-secondary:hover { background: var(--teal); transform: translateY(-2px); }
+  .hero-visual { flex: 0 0 380px; position: relative; height: 450px; }
+  .hero-card { position: absolute; border-radius: 24px; padding: 1.5rem; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.6); }
+  .hero-card-main { width: 280px; height: 340px; background: linear-gradient(160deg, rgba(249,198,211,0.6), rgba(168,230,216,0.5)); top: 0; left: 50px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .card-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--teal)); margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: white; font-weight: 600; }
+  .card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--text-dark); }
+  .card-role { font-size: 0.78rem; color: var(--text-mid); margin-top: 0.2rem; }
+  .hero-card-stat { width: 155px; background: rgba(255,255,255,0.8); bottom: 30px; right: 0; border-radius: 16px; padding: 1rem 1.2rem; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--teal-dark); }
+  .stat-label { font-size: 0.72rem; color: var(--text-light); }
+  .hero-card-tag { width: 175px; background: rgba(255,255,255,0.75); top: 50px; right: 10px; border-radius: 14px; padding: 0.8rem 1rem; display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--pink-deep); font-weight: 500; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink-dark); animation: pulse 2s infinite; flex-shrink: 0; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+  .shape { position: absolute; border-radius: 50%; opacity: 0.5; }
+  .shape1 { width: 80px; height: 80px; background: var(--seafoam); top: -20px; right: 60px; animation: float 6s ease-in-out infinite; }
+  .shape2 { width: 50px; height: 50px; background: var(--lavender); bottom: 60px; left: 0; animation: float 8s ease-in-out infinite 1s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+
+  /* SECTION HEADERS */
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-tag { display: inline-block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal-dark); background: var(--seafoam); padding: 0.35rem 1rem; border-radius: 50px; margin-bottom: 1rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 300; color: var(--text-dark); line-height: 1.15; }
+  .section-title em { font-style: italic; color: var(--pink-deep); }
+
+  /* ABOUT */
+  #about { padding: 7rem 6rem; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .about-img-wrap { position: relative; }
+  .about-img-bg { width: 100%; height: 420px; border-radius: 32px; background: linear-gradient(145deg, var(--pink), var(--teal), var(--lavender)); position: relative; overflow: hidden; }
+  .about-img-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3) 0%, transparent 50%), radial-gradient(circle at 70% 70%, rgba(255,255,255,0.2) 0%, transparent 40%); }
+  .about-initials { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 6rem; font-weight: 300; color: rgba(255,255,255,0.85); font-style: italic; }
+  .about-badge { position: absolute; bottom: -20px; right: -20px; width: 110px; height: 110px; border-radius: 50%; background: white; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 30px rgba(0,0,0,0.08); font-family: 'Cormorant Garamond', serif; }
+  .about-badge .num { font-size: 2rem; font-weight: 600; color: var(--pink-deep); line-height: 1; }
+  .about-badge .lbl { font-size: 0.62rem; color: var(--text-light); letter-spacing: 0.04em; text-align: center; }
+  .about-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; color: var(--text-dark); margin-bottom: 1rem; }
+  .about-text p { font-size: 0.95rem; line-height: 1.85; color: var(--text-mid); margin-bottom: 1rem; }
+  .about-details { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .detail-chip { background: white; border: 1px solid rgba(168,230,216,0.5); border-radius: 50px; padding: 0.4rem 1rem; font-size: 0.8rem; color: var(--teal-dark); font-weight: 500; }
+
+  /* EXPERIENCE */
+  #experience { padding: 7rem 6rem; background: linear-gradient(180deg, transparent, rgba(168,230,216,0.08), transparent); }
+  .timeline { max-width: 800px; margin: 0 auto; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--pink), var(--teal), var(--lavender)); border-radius: 2px; }
+  .timeline-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; position: relative; }
+  .timeline-dot { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; border: 3px solid white; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 1; margin-top: 2px; }
+  .timeline-item:nth-child(1) .timeline-dot { background: linear-gradient(135deg, var(--pink), var(--pink-dark)); }
+  .timeline-item:nth-child(2) .timeline-dot { background: linear-gradient(135deg, var(--teal), var(--teal-mid)); }
+  .timeline-item:nth-child(3) .timeline-dot { background: linear-gradient(135deg, var(--lavender), #b89fe0); }
+  .timeline-card { flex: 1; background: white; border-radius: 20px; padding: 1.6rem 2rem; border: 1px solid rgba(249,198,211,0.25); box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+  .timeline-meta { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .timeline-role { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--text-dark); }
+  .timeline-period { font-size: 0.75rem; background: var(--seafoam); color: var(--teal-dark); padding: 0.25rem 0.8rem; border-radius: 50px; font-weight: 500; white-space: nowrap; }
+  .timeline-company { font-size: 0.82rem; color: var(--pink-deep); font-weight: 500; margin-bottom: 0.9rem; }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li { font-size: 0.87rem; line-height: 1.7; color: var(--text-mid); padding-left: 1.2rem; position: relative; margin-bottom: 0.4rem; }
+  .timeline-bullets li::before { content: '✦'; position: absolute; left: 0; color: var(--pink-dark); font-size: 0.55rem; top: 0.45rem; }
+
+  /* SKILLS */
+  #skills { padding: 7rem 6rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+  .skill-card { background: white; border-radius: 24px; padding: 2rem; border: 1px solid rgba(249,198,211,0.3); transition: transform 0.3s, box-shadow 0.3s; position: relative; overflow: hidden; }
+  .skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 24px 24px 0 0; }
+  .skill-card.pink::before { background: linear-gradient(90deg, var(--pink), var(--pink-dark)); }
+  .skill-card.teal::before { background: linear-gradient(90deg, var(--teal), var(--teal-mid)); }
+  .skill-card.lavender::before { background: linear-gradient(90deg, var(--lavender), #b89fe0); }
+  .skill-card.peach::before { background: linear-gradient(90deg, var(--peach), #f0a080); }
+  .skill-card.mint::before { background: linear-gradient(90deg, var(--mint), var(--seafoam)); }
+  .skill-card.sky::before { background: linear-gradient(90deg, var(--sky), #7ec8e8); }
+  .skill-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.07); }
+  .skill-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.2rem; }
+  .skill-card.pink .skill-icon { background: rgba(249,198,211,0.4); }
+  .skill-card.teal .skill-icon { background: rgba(168,230,216,0.4); }
+  .skill-card.lavender .skill-icon { background: rgba(212,198,240,0.4); }
+  .skill-card.peach .skill-icon { background: rgba(253,220,204,0.4); }
+  .skill-card.mint .skill-icon { background: rgba(184,240,223,0.4); }
+  .skill-card.sky .skill-icon { background: rgba(197,232,247,0.4); }
+  .skill-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.5rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+  .skill-tag { font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 50px; font-weight: 500; }
+  .skill-card.pink .skill-tag { background: rgba(249,198,211,0.35); color: var(--pink-deep); }
+  .skill-card.teal .skill-tag { background: rgba(168,230,216,0.35); color: var(--teal-dark); }
+  .skill-card.lavender .skill-tag { background: rgba(212,198,240,0.35); color: #7251b5; }
+  .skill-card.peach .skill-tag { background: rgba(253,220,204,0.35); color: #c0622a; }
+  .skill-card.mint .skill-tag { background: rgba(184,240,223,0.35); color: var(--teal-dark); }
+  .skill-card.sky .skill-tag { background: rgba(197,232,247,0.35); color: #2e7ca8; }
+
+  /* EDUCATION */
+  #education { padding: 7rem 6rem; background: linear-gradient(180deg, transparent, rgba(212,198,240,0.08), transparent); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+  .edu-card { background: white; border-radius: 24px; padding: 2rem; border: 1px solid rgba(212,198,240,0.3); }
+  .edu-degree { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.3rem; }
+  .edu-school { font-size: 0.85rem; color: var(--pink-deep); font-weight: 500; margin-bottom: 0.2rem; }
+  .edu-year { font-size: 0.75rem; color: var(--text-light); margin-bottom: 1rem; }
+  .edu-modules { font-size: 0.8rem; color: var(--text-mid); line-height: 1.7; }
+  .edu-badge { display: inline-block; background: var(--seafoam); color: var(--teal-dark); font-size: 0.7rem; padding: 0.25rem 0.8rem; border-radius: 50px; font-weight: 500; margin-top: 0.8rem; }
+
+  /* CONTACT */
+  #contact { padding: 7rem 6rem; }
+  .contact-wrap { max-width: 700px; margin: 0 auto; background: white; border-radius: 32px; padding: 3.5rem; border: 1px solid rgba(249,198,211,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.05); position: relative; overflow: hidden; }
+  .contact-wrap::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(249,198,211,0.4), transparent); pointer-events: none; }
+  .contact-wrap::after { content: ''; position: absolute; bottom: -40px; left: -40px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(168,230,216,0.35), transparent); pointer-events: none; }
+  .contact-form { display: grid; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group label { font-size: 0.8rem; font-weight: 500; color: var(--text-mid); letter-spacing: 0.04em; }
+  .form-group input, .form-group textarea { background: var(--cream); border: 1.5px solid rgba(168,230,216,0.4); border-radius: 12px; padding: 0.75rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text-dark); transition: border-color 0.2s, box-shadow 0.2s; outline: none; resize: none; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--teal-mid); box-shadow: 0 0 0 3px rgba(94,196,173,0.15); }
+  .form-group textarea { min-height: 130px; }
+  .form-submit { display: flex; justify-content: center; margin-top: 0.5rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1.2rem; margin-top: 2rem; flex-wrap: wrap; }
+  .contact-link { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 0.82rem; color: var(--text-mid); padding: 0.5rem 1rem; border-radius: 50px; background: var(--cream); border: 1px solid rgba(249,198,211,0.4); transition: background 0.2s, color 0.2s; }
+  .contact-link:hover { background: var(--pink); color: var(--pink-deep); }
+
+  footer { text-align: center; padding: 2.5rem; font-size: 0.8rem; color: var(--text-light); border-top: 1px solid rgba(168,230,216,0.2); position: relative; z-index: 1; }
+  footer span { color: var(--pink-deep); }
+
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    #hero { flex-direction: column; padding: 7rem 2rem 4rem; }
+    .hero-visual { flex: unset; width: 100%; height: 300px; }
+    #about, #skills, #contact, #experience, #education { padding: 5rem 2rem; }
+    .about-grid, .edu-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-card-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blob blob1"></div>
+<div class="bg-blob blob2"></div>
+<div class="bg-blob blob3"></div>
+<div class="bg-blob blob4"></div>
+
+<nav>
+  <div class="nav-logo">Aditi Singh.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text fade-in">
+    <div class="hero-tag">✦ Available for Financial Operations roles</div>
+    <h1 class="hero-name">Hello, I'm <em>Aditi.</em></h1>
+    <p class="hero-title">Financial Operations Analyst</p>
+    <p class="hero-desc">MSc Finance candidate with proven experience in financial reconciliation, multi-currency data validation and internal controls — ready to deliver accurate, timely client funds reconciliation in a regulated payments environment.</p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-primary">View My Experience</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-visual fade-in">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="hero-card hero-card-main">
+      <div class="card-avatar">AS</div>
+      <div class="card-name">Aditi Singh</div>
+      <div class="card-role">Financial Operations · Reconciliation</div>
+    </div>
+    <div class="hero-card hero-card-tag">
+      <div class="dot"></div>
+      Open to FinOps roles
+    </div>
+    <div class="hero-card hero-card-stat">
+      <div class="stat-num">35%</div>
+      <div class="stat-label">Reporting efficiency improvement delivered</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-in">
+    <div class="section-tag">Who I am</div>
+    <h2 class="section-title">A little <em>about me</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-img-wrap fade-in">
+      <div class="about-img-bg">
+        <div class="about-img-pattern"></div>
+        <div class="about-initials">AS</div>
+      </div>
+      <div class="about-badge">
+        <div class="num">MSc</div>
+        <div class="lbl">Finance Newcastle 2026</div>
+      </div>
+    </div>
+    <div class="about-text fade-in">
+      <h3>Precise, proactive and analytically driven</h3>
+      <p>I'm an MSc Finance candidate at Newcastle University (graduating 2026) with hands-on experience in financial reconciliation, ledger scrutiny, multi-currency data controls and variance analysis built across roles in investor relations, audit and infrastructure finance.</p>
+      <p>I thrive on ensuring accurate and timely financial data output — spotting discrepancies, investigating historical differences and escalating issues proactively to the right stakeholders. I bring both the technical rigour and the cross-functional communication skills to operate effectively in a fast-paced, regulated payments environment.</p>
+      <p>Advanced Excel, meticulous attention to detail and a proactive hands-on approach are at the core of how I work — every day, across every deliverable.</p>
+      <div class="about-details">
+        <div class="detail-chip">📍 London, UK</div>
+        <div class="detail-chip">🔄 Client Funds Reconciliation</div>
+        <div class="detail-chip">📊 Multi-Currency Controls</div>
+        <div class="detail-chip">✦ Payments & FinOps</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <div class="section-tag">Where I've worked</div>
+    <h2 class="section-title">My <em>experience</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot">📈</div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div class="timeline-role">Investor Relations Associate</div>
+          <div class="timeline-period">Feb – May 2025</div>
+        </div>
+        <div class="timeline-company">The Great Unicorn Hunt</div>
+        <ul class="timeline-bullets">
+          <li>Performed financial data reconciliation across multiple datasets, identifying discrepancies and ensuring accurate and timely outputs for investor-facing materials.</li>
+          <li>Improved reporting efficiency by 35% through structured data controls and AI-assisted documentation — building scalable, reliable financial reporting infrastructure.</li>
+          <li>Collaborated with cross-functional stakeholders to validate critical financial data output, managing multiple deliverables simultaneously under tight timelines with meticulous attention to detail.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot">🔎</div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div class="timeline-role">Finance Intern</div>
+          <div class="timeline-period">Jul – Dec 2024</div>
+        </div>
+        <div class="timeline-company">CA Saurabh Kumar Singh &amp; Co.</div>
+        <ul class="timeline-bullets">
+          <li>Conducted due diligence-style financial reviews and ledger scrutiny across multiple client accounts; identified discrepancies and assessed internal controls with rigorous attention to detail.</li>
+          <li>Reconciled financial records, verified critical financial data output and troubleshot historical differences — producing structured documentation of findings and escalating issues to senior stakeholders in a timely manner.</li>
+          <li>Served as a point of contact for finance-related queries, maintaining effective working relationships with clients and internal teams across functions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot">🏗️</div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div class="timeline-role">Project Coordinator</div>
+          <div class="timeline-period">Jun 2023 – Jul 2024</div>
+        </div>
+        <div class="timeline-company">Baghel Infrastructures Pvt Ltd</div>
+        <ul class="timeline-bullets">
+          <li>Built and maintained advanced Excel cash flow models tracking ₹18 Crore+ in project capital with variance analysis, scenario sensitivity and fund allocation monitoring across multiple currencies and entities.</li>
+          <li>Coordinated cross-functional teams across legal, finance and operations — ensuring negative balances and funding variances were highlighted, rectified and escalated in a timely manner.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <div class="section-tag">What I bring</div>
+    <h2 class="section-title">Key <em>competencies</em></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card pink fade-in">
+      <div class="skill-icon">🔄</div>
+      <div class="skill-name">Client Funds Reconciliation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Multi-currency</span>
+        <span class="skill-tag">Daily execution</span>
+        <span class="skill-tag">Fund allocation</span>
+        <span class="skill-tag">Discrepancy ID</span>
+      </div>
+    </div>
+    <div class="skill-card teal fade-in">
+      <div class="skill-icon">✅</div>
+      <div class="skill-name">Financial Data Validation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Data output verification</span>
+        <span class="skill-tag">Troubleshooting</span>
+        <span class="skill-tag">Corrective actions</span>
+      </div>
+    </div>
+    <div class="skill-card lavender fade-in">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Variance Analysis</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Cash flow modelling</span>
+        <span class="skill-tag">Scenario sensitivity</span>
+        <span class="skill-tag">Historical diffs</span>
+      </div>
+    </div>
+    <div class="skill-card peach fade-in">
+      <div class="skill-icon">💬</div>
+      <div class="skill-name">Stakeholder Communication</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Senior escalation</span>
+        <span class="skill-tag">Finance queries</span>
+        <span class="skill-tag">Cross-functional</span>
+      </div>
+    </div>
+    <div class="skill-card mint fade-in">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">Technical Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Advanced Excel</span>
+        <span class="skill-tag">Tally A1</span>
+        <span class="skill-tag">Bloomberg</span>
+        <span class="skill-tag">Python</span>
+      </div>
+    </div>
+    <div class="skill-card sky fade-in">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">Accuracy Under Pressure</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Tight deadlines</span>
+        <span class="skill-tag">Multi-entity</span>
+        <span class="skill-tag">Proactive & hands-on</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-in">
+    <div class="section-tag">Academic background</div>
+    <h2 class="section-title">My <em>education</em></h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card fade-in" style="border-top: 4px solid var(--teal-mid);">
+      <div class="edu-degree">MSc Finance</div>
+      <div class="edu-school">Newcastle University</div>
+      <div class="edu-year">2025 – 2026</div>
+      <div class="edu-modules">Corporate Finance · Risk Management · Derivatives · Financial Markets · Investments</div>
+      <div class="edu-badge">In Progress</div>
+    </div>
+    <div class="edu-card fade-in" style="border-top: 4px solid var(--pink-dark);">
+      <div class="edu-degree">B.Com Finance &amp; Economics</div>
+      <div class="edu-school">Mount Carmel College</div>
+      <div class="edu-year">2020 – 2023</div>
+      <div class="edu-modules">Finance and Economics with a focus on analytical and quantitative methods. MS Excel (Merit) · Tally A1 · Forage Virtual Internship · FreeAcademy.ai Finance Certificate</div>
+      <div class="edu-badge">Graduated with Distinction ✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <div class="section-tag">Say hello</div>
+    <h2 class="section-title">Let's <em>connect</em></h2>
+  </div>
+  <div class="contact-wrap fade-in">
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your name</label>
+          <input type="text" placeholder="Jane Smith">
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" placeholder="jane@company.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="Financial Operations opportunity at WEX...">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell me about the role or opportunity..."></textarea>
+      </div>
+      <div class="form-submit">
+        <button class="btn-primary" onclick="this.textContent='Message sent ✦'; this.style.background='linear-gradient(135deg,#5ec4ad,#2e9b84)'">Send Message ✦</button>
+      </div>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:aditi.singh8278@gmail.com" class="contact-link">✉️ aditi.singh8278@gmail.com</a>
+      <a href="tel:+447733641879" class="contact-link">📞 +44 7733 641879</a>
+      <a href="https://linkedin.com/in/aditi-singh-4437b0332" class="contact-link">💼 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Crafted with <span>♥</span> by Aditi Singh &nbsp;·&nbsp; London, UK &nbsp;·&nbsp; 2026</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), 80 * i);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
